@@ -37,6 +37,14 @@ function normalize(value) {
   return value.trim().toLowerCase();
 }
 
+function normalizeProfile(user) {
+  return {
+    ...user,
+    skills: Array.isArray(user.skills) ? user.skills : [],
+    interests: Array.isArray(user.interests) ? user.interests : [],
+  };
+}
+
 function matchReason(profile, project) {
   const skills = profile.skills.filter((skill) =>
     project.roles.some((role) => normalize(role) === normalize(skill)),
@@ -427,8 +435,8 @@ export default function App() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   function setWorkspace(workspace) {
-    setCurrentUser(workspace.user);
-    setUsers(workspace.users);
+    setCurrentUser(normalizeProfile(workspace.user));
+    setUsers(workspace.users.map(normalizeProfile));
     setProjects(workspace.projects);
     setApplications(workspace.applications);
     setNotifications(workspace.notifications || []);
